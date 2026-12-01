@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>دعوة زفاف ملكية</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════
+   🎨 THEME — ألوان الثيم كلها هنا (غيّر القيم فقط)
+   ═══════════════════════════════════════════════ */
+:root{
+  --gold:#F5D67B;
+  --gold-light:#FFF8DC;
+  --gold-mid:#D4AF37;
+  --gold-dark:#9A7432;
+  --gold-rgb:245,214,123;
+  --on-gold:#3A2500;
+
+  --accent:#8B5CF6;
+  --accent-rgb:139,92,246;
+  --accent-soft:#C4B5FD;
+
+  --bg:#070818;
+  --navy:#15153A;
+  --violet-deep:#2D1B4E;
+
+  --door-a:#2B1766;
+  --door-b:#14113A;
+  --door-c:#070818;
+
+  --text:#FDFBF7;
+}
+
+*{ -webkit-tap-highlight-color:transparent; }
+body{ font-family:'Tajawal',sans-serif; background:var(--bg); color:var(--text); overflow:hidden; margin:0; }
+.font-ruqaa{ font-family:'Aref Ruqaa',serif; } .font-amiri{ font-family:'Amiri',serif; }
+
+.c-gold{ color:var(--gold); } .c-light{ color:var(--gold-light); } .c-soft{ color:var(--accent-soft); }
+.bd-gold{ border:1px solid rgba(var(--gold-rgb),.5); }
+.btn-gold{ background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-mid)); color:var(--on-gold); }
+
+.gold-shimmer-text{
+  background:linear-gradient(110deg,var(--gold-dark) 20%,var(--gold) 35%,var(--gold-light) 50%,var(--gold) 65%,var(--gold-dark) 80%);
+  background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:liquidGold 4s linear infinite;
+}
+@keyframes liquidGold{ to{ background-position:200% center; } }
+
+.fantasy-card{
+  position:relative; overflow:hidden; border-radius:28px;
+  background:linear-gradient(145deg, var(--violet-deep), var(--navy));
+  border:1px solid rgba(var(--gold-rgb),.38);
+  box-shadow:0 20px 60px rgba(0,0,0,.55), 0 0 45px rgba(var(--gold-rgb),.14), inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.fantasy-card::before{
+  content:''; position:absolute; top:0; right:10%; left:10%; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.9;
+}
+.fantasy-card::after{
+  content:''; position:absolute; top:0; left:0; width:60%; height:100%; pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,248,220,.16),transparent);
+  transform:translateX(-160%) skewX(-20deg); animation:autoGlare 6s ease-in-out infinite;
+}
+@keyframes autoGlare{ 0%,60%{ transform:translateX(-160%) skewX(-20deg);} 100%{ transform:translateX(300%) skewX(-20deg);} }
+.shimmer-card:hover{ transform:translateY(-4px) scale(1.01); box-shadow:0 28px 70px rgba(0,0,0,.6),0 0 60px rgba(var(--gold-rgb),.28); }
+
+.bg-moving-image{ animation:kenBurns 15s ease-in-out infinite alternate; }
+@keyframes kenBurns{ from{ transform:scale(1);} to{ transform:scale(1.18);} }
+
+/* ═════════ لوحة اسم الضيف ═════════ */
+.guest-plate{
+  margin:0 auto 12px; padding:10px 22px; border-radius:18px; max-width:100%; width:fit-content;
+  border:1px solid rgba(var(--gold-rgb),.55);
+  background:linear-gradient(145deg,rgba(var(--gold-rgb),.14),rgba(var(--gold-rgb),.04));
+  box-shadow:inset 0 0 20px rgba(var(--gold-rgb),.08), 0 6px 20px rgba(0,0,0,.35);
+}
+.guest-plate strong{ display:block; font-size:22px; line-height:1.7; color:var(--gold-light); font-weight:700; word-break:break-word; }
+
+/* ═════════ البوابة الملكية ═════════ */
+#royal-gate{ position:fixed; inset:0; z-index:100; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.door{
+  position:absolute; top:0; width:50.5%; height:100%; overflow:hidden; z-index:1; will-change:transform;
+  background-color:var(--door-b);
+  background-image:linear-gradient(160deg,var(--door-a) 0%,var(--door-b) 55%,var(--door-c) 100%);
+  transition:transform 1.5s cubic-bezier(.77,0,.175,1);
+}
+.door-l{ left:0;  border-right:3px solid var(--gold); box-shadow:inset -18px 0 40px rgba(var(--gold-rgb),.12); }
+.door-r{ right:0; border-left:3px solid var(--gold);  box-shadow:inset 18px 0 40px rgba(var(--gold-rgb),.12); }
+.door svg{ position:absolute; inset:0; width:100%; height:100%; }
+.door svg path,.door svg circle{ fill:none; stroke:var(--gold); stroke-opacity:.17; stroke-width:1; }
+.door::after{ content:''; position:absolute; inset:0; pointer-events:none; }
+.door-l::after{ background:radial-gradient(circle at 100% 50%, rgba(var(--gold-rgb),.22), transparent 55%); }
+.door-r::after{ background:radial-gradient(circle at 0% 50%,  rgba(var(--gold-rgb),.22), transparent 55%); }
+.door-frame{ position:absolute; inset:14px; border:1px solid rgba(var(--gold-rgb),.6); border-radius:20px; z-index:2; pointer-events:none; }
+.door-frame::after{ content:''; position:absolute; inset:7px; border:1px solid rgba(var(--gold-rgb),.25); border-radius:14px; }
+.gate-content{ position:relative; z-index:10; text-align:center; padding:0 24px; max-width:24rem; transition:opacity .6s ease, transform .6s ease; }
+.opening .gate-content{ opacity:0; transform:scale(.9); pointer-events:none; }
+.doors-open .door-l{ transform:translateX(-105%); }
+.doors-open .door-r{ transform:translateX(105%); }
+#royal-gate.opening{ pointer-events:none; }
+
+.wax-seal{
+  width:118px; height:118px; border-radius:9999px; display:flex; align-items:center; justify-content:center;
+  font-family:'Aref Ruqaa',serif; font-size:40px; color:var(--on-gold); font-weight:700; position:relative;
+  background:radial-gradient(circle at 30% 30%, var(--gold-light) 0%, var(--gold) 35%, var(--gold-mid) 65%, var(--gold-dark) 100%);
+  border:3px double var(--gold-dark);
+  box-shadow:0 0 0 7px rgba(var(--gold-rgb),.22), 0 12px 38px rgba(0,0,0,.65), 0 0 40px rgba(var(--gold-rgb),.5);
+  animation:pulseSeal 2.2s ease-in-out infinite;
+}
+.wax-seal::before{ content:''; position:absolute; inset:-16px; border-radius:9999px; border:1px solid rgba(var(--gold-rgb),.4); }
+/* عند وجود اسم ضيف: ختم أصغر حتى تتسع الشاشات الصغيرة */
+.has-guest .wax-seal{ width:86px; height:86px; font-size:29px; margin-bottom:24px!important; }
+.has-guest .wax-seal::before{ inset:-12px; }
+.has-guest .gate-divider{ display:none; }
+@keyframes pulseSeal{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.07);} }
+.gate-divider{ display:flex; align-items:center; gap:10px; justify-content:center; margin:6px 0 14px; color:var(--gold); }
+.gate-divider::before,.gate-divider::after{ content:''; height:1px; width:56px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.gate-divider::after{ transform:scaleX(-1); }
+
+.cal-day{
+  aspect-ratio:1; display:flex; align-items:center; justify-content:center; flex-direction:column;
+  border-radius:16px; font-weight:700; font-size:15px; color:#EDE9FE;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+}
+.wedding-day{
+  background:linear-gradient(145deg,var(--gold),var(--gold-mid))!important; color:var(--on-gold)!important;
+  box-shadow:0 0 25px rgba(var(--gold-rgb),.7); border:2px solid var(--gold-light)!important;
+  animation:pulseSeal 2s infinite; font-size:18px;
+}
+.wedding-day small{ font-size:10px; font-weight:800; }
+
+.timeline-line{
+  position:absolute; top:0; bottom:0; right:50%; width:3px; transform:translateX(50%);
+  background:linear-gradient(to bottom, transparent, var(--gold) 10%, var(--accent) 50%, var(--gold) 90%, transparent);
+  box-shadow:0 0 18px rgba(var(--gold-rgb),.6); border-radius:99px;
+}
+.icon-orbit{
+  width:86px; height:86px; border-radius:9999px; position:relative; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:30px; color:var(--gold-light);
+  background:radial-gradient(circle at 30% 30%, var(--violet-deep), var(--navy));
+  border:2px solid var(--gold); box-shadow:0 0 25px rgba(var(--gold-rgb),.5), inset 0 0 18px rgba(var(--gold-rgb),.2);
+}
+.icon-orbit::before{
+  content:''; position:absolute; inset:-8px; border-radius:9999px;
+  background:conic-gradient(from 0deg, transparent 0 70%, var(--gold) 85%, transparent 100%);
+  animation:spinRing 3.5s linear infinite; z-index:-1;
+}
+@keyframes spinRing{ to{ transform:rotate(360deg);} }
+.time-pill{
+  display:inline-block; padding:6px 18px; border-radius:9999px; font-weight:800; font-size:14px; color:var(--on-gold);
+  background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-mid)); box-shadow:0 5px 18px rgba(var(--gold-rgb),.4);
+}
+.ghost-num{ position:absolute; left:12px; top:2px; font-size:64px; font-weight:900; color:rgba(255,255,255,.07); line-height:1; }
+.float-anim{ animation:floatY 4s ease-in-out infinite; }
+@keyframes floatY{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+
+#particles-js{ position:fixed; inset:0; z-index:1; pointer-events:none; }
+.star{ position:fixed; width:3px; height:3px; background:#fff; border-radius:99px; opacity:.7; animation:twinkle 2.5s infinite; z-index:0; pointer-events:none; }
+@keyframes twinkle{ 0%,100%{ opacity:.15; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.3);} }
+input,select,textarea{ color:#111!important; }
+input[readonly]{ background:rgba(255,255,255,.75)!important; font-weight:700; }
+</style>
+</head>
+<body>
+
+<canvas id="particles-js"></canvas>
+<audio id="bg-music" loop></audio>
+<button id="music-toggle" onclick="toggleMusic()" class="fixed bottom-5 left-5 z-[90] w-12 h-12 rounded-full flex items-center justify-center text-xl btn-gold" style="box-shadow:0 0 20px rgba(var(--gold-rgb),.6)"><i class="fas fa-music"></i></button>
+
+<!-- ═════════ البوابة الملكية ═════════ -->
+<div id="royal-gate">
+  <div class="door door-l">
+    <svg aria-hidden="true"><defs><pattern id="pl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 6L39 25L58 32L39 39L32 58L25 39L6 32L25 25Z"/><circle cx="32" cy="32" r="5"/><path d="M0 0L9 9M64 0L55 9M0 64L9 55M64 64L55 55"/></pattern></defs><rect width="100%" height="100%" fill="url(#pl)"/></svg>
+    <div class="door-frame"></div>
+  </div>
+  <div class="door door-r">
+    <svg aria-hidden="true"><defs><pattern id="pr" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 6L39 25L58 32L39 39L32 58L25 39L6 32L25 25Z"/><circle cx="32" cy="32" r="5"/><path d="M0 0L9 9M64 0L55 9M0 64L9 55M64 64L55 55"/></pattern></defs><rect width="100%" height="100%" fill="url(#pr)"/></svg>
+    <div class="door-frame"></div>
+  </div>
+
+  <div class="gate-content">
+    <div class="wax-seal mx-auto mb-8"><span data-t="sealText"></span></div>
+    <p id="gate-label" class="tracking-[.3em] c-gold text-xs mb-2" data-t="gateLabel"></p>
+
+    <!-- لوحة الضيف (تظهر فقط مع الرابط الخاص) -->
+    <div id="guest-gate" class="guest-plate hidden">
+      <span class="text-[11px] c-gold tracking-widest" data-t="guestLabel"></span>
+      <strong id="guest-gate-name" class="font-ruqaa"></strong>
+    </div>
+
+    <div class="gate-divider"><i class="fas fa-star text-[8px]"></i></div>
+    <h1 class="font-ruqaa text-5xl gold-shimmer-text leading-[1.5] mb-2" data-t="names"></h1>
+    <p class="font-amiri text-gray-300 mb-1" data-t="gateLine"></p>
+    <p class="c-gold font-bold mb-7"><span data-t="dateFull"></span> • <span data-t="timeText"></span></p>
+    <button onclick="openRoyalGate()" class="px-10 py-4 rounded-full font-extrabold text-lg btn-gold active:scale-95 transition" style="box-shadow:0 10px 35px rgba(var(--gold-rgb),.5)">
+      <span data-t="openBtn"></span> <i class="fas fa-door-open mr-2"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ═════════ الهيرو ═════════ -->
+<section class="relative min-h-[85vh] flex items-end justify-center overflow-hidden rounded-b-[3rem]" style="z-index:2;border-bottom:2px solid rgba(var(--gold-rgb),.6)">
+  <div class="absolute inset-0"><img id="hero-img" class="w-full h-full object-cover bg-moving-image" alt="wedding"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(to top,var(--bg) 8%,rgba(21,21,58,.75) 40%,rgba(7,8,24,.35) 70%,rgba(7,8,24,.55))"></div>
+  <div class="relative text-center px-6 pb-12 pt-32 w-full" data-aos="fade-up">
+    <p class="font-amiri c-gold text-lg mb-2" data-t="verse"></p>
+    <p class="tracking-[.35em] text-xs text-gray-300 mb-3" data-t="heroLabel"></p>
+
+    <div id="guest-hero" class="guest-plate hidden">
+      <span class="text-[11px] c-gold tracking-widest" data-t="guestLabel"></span>
+      <strong id="guest-hero-name" class="font-ruqaa"></strong>
+    </div>
+
+    <h1 class="font-ruqaa text-5xl gold-shimmer-text leading-[1.6]" data-t="names"></h1>
+    <div class="inline-flex items-center gap-2 mt-4 px-6 py-2 rounded-full bd-gold bg-black/40"><i class="fas fa-calendar-days c-gold"></i><span class="font-bold" data-t="dateFull"></span></div>
+    <div class="mt-6 animate-bounce c-gold"><i class="fas fa-chevron-down text-2xl"></i><p class="text-xs mt-1" data-t="scrollHint"></p></div>
+  </div>
+</section>
+
+<div class="max-w-md mx-auto px-4 -mt-8 relative" style="z-index:3">
+
+  <!-- التقويم -->
+  <div class="fantasy-card shimmer-card p-6 text-center mt-10" data-aos="zoom-in">
+    <p class="tracking-[.3em] text-xs c-gold mb-1" data-t="calLabel"></p>
+    <h2 class="font-ruqaa text-3xl gold-shimmer-text mb-4" data-t="calTitle"></h2>
+    <div class="rounded-2xl p-3 mb-4 bd-gold bg-black/30">
+      <p class="font-extrabold text-xl" data-t="monthYear"></p>
+      <p class="text-sm text-gray-300" data-t="hijriLine"></p>
+    </div>
+    <div class="grid grid-cols-7 gap-1 text-[11px] c-gold font-bold mb-2"><div>أحد</div><div>اثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div></div>
+    <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+    <div class="mt-4 p-3 rounded-2xl bd-gold text-sm" style="background:linear-gradient(270deg,rgba(var(--gold-rgb),.15),rgba(var(--accent-rgb),.15))"><i class="fas fa-crown c-gold ml-1"></i> <span data-t="summaryLine"></span></div>
+  </div>
+
+  <!-- العد التنازلي -->
+  <div class="fantasy-card shimmer-card p-6 text-center mt-6" data-aos="fade-up">
+    <h2 class="font-ruqaa text-2xl gold-shimmer-text mb-4" data-t="cdTitle"></h2>
+    <div class="grid grid-cols-4 gap-2" dir="ltr">
+      <div class="rounded-2xl p-3 bg-black/40 bd-gold"><div id="days" class="text-2xl font-black c-gold">0</div><div class="text-[11px]">يوم</div></div>
+      <div class="rounded-2xl p-3 bg-black/40 bd-gold"><div id="hours" class="text-2xl font-black c-gold">0</div><div class="text-[11px]">ساعة</div></div>
+      <div class="rounded-2xl p-3 bg-black/40 bd-gold"><div id="minutes" class="text-2xl font-black c-gold">0</div><div class="text-[11px]">دقيقة</div></div>
+      <div class="rounded-2xl p-3 bg-black/40 bd-gold"><div id="seconds" class="text-2xl font-black c-gold">0</div><div class="text-[11px]">ثانية</div></div>
+    </div>
+  </div>
+
+  <!-- البرنامج -->
+  <div class="mt-10 text-center" data-aos="fade-up">
+    <p class="tracking-[.3em] text-xs c-soft" data-t="progLabel"></p>
+    <h2 class="font-ruqaa text-3xl gold-shimmer-text" data-t="progTitle"></h2>
+    <p class="text-gray-400 text-sm mt-1 mb-6" data-t="progSub"></p>
+  </div>
+  <div class="relative pr-1 pb-4">
+    <div class="timeline-line"></div>
+    <div id="program"></div>
+  </div>
+
+  <!-- الموقع -->
+  <div class="fantasy-card shimmer-card p-6 text-center mt-8" data-aos="zoom-in">
+    <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-2xl mb-3" style="background:linear-gradient(145deg,var(--gold),var(--gold-dark));color:var(--on-gold);box-shadow:0 0 25px rgba(var(--gold-rgb),.6)"><i class="fas fa-location-dot"></i></div>
+    <h2 class="font-ruqaa text-2xl gold-shimmer-text" data-t="locTitle"></h2>
+    <p class="font-bold mt-1" data-t="venueLine"></p>
+    <p class="text-sm text-gray-300 mb-4" data-t="locNote"></p>
+    <a id="map-link" target="_blank" rel="noopener" class="block py-3 rounded-2xl font-extrabold btn-gold"><span data-t="mapBtn"></span> <i class="fas fa-diamond-turn-right mr-1"></i></a>
+  </div>
+
+  <!-- تأكيد الحضور -->
+  <div class="fantasy-card shimmer-card p-6 mt-6 mb-6" data-aos="fade-up">
+    <h2 class="font-ruqaa text-2xl gold-shimmer-text text-center mb-3" data-t="rsvpTitle"></h2>
+    <form id="rsvp-form" onsubmit="return submitForm(event)" class="space-y-3">
+      <input id="guest-name" required placeholder="الاسم الكريم" class="w-full p-3 rounded-2xl bg-white/95 outline-none border-2 border-transparent">
+      <select id="guest-attend" class="w-full p-3 rounded-2xl bg-white/95 outline-none"></select>
+
+      <!-- عدد الحضور (يظهر فقط إن حُدد عدد المقاعد) -->
+      <div id="seats-box" class="hidden">
+        <label id="seats-label" for="guest-count" class="block text-sm c-gold mb-1 text-center"></label>
+        <select id="guest-count" class="w-full p-3 rounded-2xl bg-white/95 outline-none"></select>
+      </div>
+
+      <textarea id="guest-msg" rows="3" placeholder="كلمة للعروسين..." class="w-full p-3 rounded-2xl bg-white/95 outline-none"></textarea>
+      <button class="w-full py-3.5 rounded-2xl font-black text-lg btn-gold active:scale-95 transition"><span data-t="sendBtn"></span> <i class="fab fa-whatsapp"></i></button>
+    </form>
+    <div id="thank-you-msg" class="hidden text-center mt-4 p-3 rounded-2xl bg-green-500/15 border border-green-400/40 text-green-200 font-bold" data-t="thanks"></div>
+  </div>
+
+  <p class="text-center pb-10 text-gray-400 text-sm"><span data-t="footerText"></span> <span class="gold-shimmer-text font-ruqaa text-lg" data-t="names"></span><br><span data-t="shortDate"></span></p>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   ✏️ CONFIG — كل نصوص الدعوة وبياناتها هنا
+   ═══════════════════════════════════════════════ */
+const CONFIG = {
+  groom:'محمد',
+  bride:'فاطمة',
+
+  dateISO:'2026-12-20T19:00:00+03:00',
+  timeText:'7 مساءً',
+  hijri:'',
+
+  venue:'قاعة ألف ليلة الكبرى',
+  city:'جدة',
+  mapUrl:'https://maps.google.com/?q=Jeddah',
+  whatsapp:'966500000000',
+
+  heroImage:'https://images.unsplash.com/photo-1519741497674-611481863552?w=1080&q=80&auto=format&fit=crop',
+  musicUrl:'https://cdn.pixabay.com/audio/2022/10/25/audio_d0a13f69d9.mp3',
+
+  rsvpOptions:['سأحضر بإذن الله 🤍','أعتذر عن الحضور','سأحضر مع العائلة'],
+  declineIndex:1,   // ترتيب خيار الاعتذار في القائمة أعلاه (يبدأ من 0) — لإخفاء عدد الحضور عند الاعتذار
+
+  /* ═══ قائمة الضيوف بالرمز القصير (الطريقة 2) — اختيارية ═══
+     الرابط: index.html?g=ahmed
+     الرمز بأحرف إنجليزية صغيرة وبدون مسافات */
+  guests:{
+    'ahmed':{ name:'الأستاذ أحمد العتيبي وعائلته', seats:5 },
+    'sara' :{ name:'الأخت سارة المطيري',           seats:2 }
+  },
+
+  program:[
+    {time:'7:00 مساءً',  icon:'fa-bell-concierge',     title:'الاستقبال الملكي', desc:'استقبال الضيوف بالورد والبخور والعطور العربية مع مشروبات ترحيبية.'},
+    {time:'8:30 مساءً',  icon:'fa-crown',              title:'الزفة الملكية',    desc:'لحظة دخول العروسين تحت أضواء النجوم وقصاصات الذهب.'},
+    {time:'9:30 مساءً',  icon:'fa-utensils',           title:'العشاء الملكي',    desc:'بوفيه فاخر بأشهى الأطباق الشرقية والغربية وحلويات ملكية.'},
+    {time:'10:30 مساءً', icon:'fa-wand-magic-sparkles',title:'فقرة المفاجآت',    desc:'عروض ضوئية وفقرة سحب وهدايا وذكريات لا تُنسى.'},
+    {time:'11:30 مساءً', icon:'fa-moon',               title:'الوداع السعيد',    desc:'توديع العروسين بالدعوات الصادقة وتوزيعات فاخرة.'}
+  ],
+
+  texts:{
+    gateLabel:'دعوة خاصة لكم',
+    guestLabel:'دعوة خاصة إلى',
+    seatsLabel:'عدد المقاعد المخصصة لكم:',
+    gateLine:'يتشرفان بدعوتكم لحضور ليلة العمر',
+    openBtn:'افتح الدعوة',
+    verse:'﴿ وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً ﴾',
+    heroLabel:'بكل الحب ندعوكم',
+    scrollHint:'اسحب للأسفل',
+    calLabel:'موعدنا المنتظر',
+    calTitle:'تقويم ليلة العمر',
+    cdTitle:'العد التنازلي للفرحة',
+    progLabel:'رحلتنا معكم',
+    progTitle:'مخطط ليلة العمر',
+    progSub:'خمس محطات سحرية بانتظاركم ✨',
+    locTitle:'موقع الحفل',
+    locNote:'الدعوة عامة والدخول من البوابة الرئيسية',
+    mapBtn:'افتح الخريطة',
+    rsvpTitle:'تأكيد الحضور',
+    sendBtn:'إرسال عبر واتساب',
+    thanks:'شكراً لك! تم تجهيز رسالتك في واتساب 🤍',
+    footerText:'صُنعت بحب لـ'
+  }
+};
+
+/* ───────── من هنا لا تحتاج تعديل ───────── */
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const Y=+CONFIG.dateISO.slice(0,4), M=+CONFIG.dateISO.slice(5,7), D=+CONFIG.dateISO.slice(8,10);
+const dayName=DAYS[new Date(Date.UTC(Y,M-1,D)).getUTCDay()];
+let hijri=CONFIG.hijri;
+if(!hijri){ try{ hijri=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date(Date.UTC(Y,M-1,D,12))); }catch(e){ hijri=''; } }
+const dateFull=`${dayName} ${D} ${MONTHS[M-1]} ${Y}`;
+
+const DATA=Object.assign({}, CONFIG.texts, {
+  names:`${CONFIG.groom} & ${CONFIG.bride}`,
+  sealText:`${CONFIG.groom[0]} & ${CONFIG.bride[0]}`,
+  dateFull, timeText:CONFIG.timeText,
+  shortDate:`${D} . ${M} . ${Y}`,
+  monthYear:`${MONTHS[M-1]} ${Y}`,
+  hijriLine:`${hijri?hijri+' • ':''}يوم ${dayName}`,
+  summaryLine:`${dateFull} - ${CONFIG.venue} - ${CONFIG.city} - ${CONFIG.timeText}`,
+  venueLine:`${CONFIG.venue} - ${CONFIG.city}`,
+  locNote:`${CONFIG.texts.locNote} ${CONFIG.timeText}`
+});
+document.querySelectorAll('[data-t]').forEach(el=>{ const v=DATA[el.dataset.t]; if(v!=null) el.textContent=v; });
+document.title=`دعوة زفاف | ${DATA.names}`;
+document.getElementById('hero-img').src=CONFIG.heroImage;
+document.getElementById('map-link').href=CONFIG.mapUrl;
+document.getElementById('bg-music').src=CONFIG.musicUrl;
+document.getElementById('guest-attend').innerHTML=CONFIG.rsvpOptions.map(o=>`<option>${o}</option>`).join('');
+
+/* ═════════ الضيف المدعو (من الرابط) ═════════ */
+let guest=null;
+(function(){
+  const q=new URLSearchParams(location.search);
+  const code=(q.get('g')||'').trim().toLowerCase();
+  if(code && CONFIG.guests && CONFIG.guests[code]){
+    guest=Object.assign({seats:0}, CONFIG.guests[code]);
+    return;
+  }
+  const nm=(q.get('n')||'').replace(/\s+/g,' ').trim().slice(0,60);
+  if(nm){
+    const s=parseInt(q.get('s'),10);
+    guest={ name:nm, seats:(s>0 && s<=20)?s:0 };
+  }
+})();
+
+if(guest){
+  /* textContent فقط: آمن من أي كود مُدخل في الرابط */
+  document.getElementById('royal-gate').classList.add('has-guest');
+  document.getElementById('gate-label').style.display='none';
+  document.getElementById('guest-gate-name').textContent=guest.name;
+  document.getElementById('guest-hero-name').textContent=guest.name;
+  document.getElementById('guest-gate').classList.remove('hidden');
+  document.getElementById('guest-hero').classList.remove('hidden');
+
+  const inp=document.getElementById('guest-name');
+  inp.value=guest.name; inp.readOnly=true;
+
+  if(guest.seats>0){
+    const sel=document.getElementById('guest-count');
+    let o=''; for(let i=1;i<=guest.seats;i++) o+=`<option value="${i}">${i} ${i===1?'شخص':'أشخاص'}</option>`;
+    sel.innerHTML=o; sel.value=String(guest.seats);
+    document.getElementById('seats-label').textContent=`${CONFIG.texts.seatsLabel} ${guest.seats} — كم عدد الحاضرين؟`;
+    document.getElementById('seats-box').classList.remove('hidden');
+    document.getElementById('guest-attend').addEventListener('change',e=>{
+      document.getElementById('seats-box').classList.toggle('hidden', e.target.selectedIndex===CONFIG.declineIndex);
+    });
+  }
+}
+
+/* البرنامج */
+document.getElementById('program').innerHTML=CONFIG.program.map((p,i)=>`
+<div class="flex items-start gap-3 mb-5" data-aos="${i%2?'fade-left':'fade-right'}">
+  <div class="icon-orbit float-anim" style="animation-delay:${(i*.4).toFixed(1)}s"><i class="fas ${p.icon}"></i></div>
+  <div class="fantasy-card shimmer-card flex-1 p-4 text-right"><span class="ghost-num">0${i+1}</span><span class="time-pill">${p.time}</span><h3 class="font-extrabold text-lg mt-2 c-light">${p.title}</h3><p class="text-sm text-gray-300 leading-7">${p.desc}</p></div>
+</div>`).join('');
+
+/* التقويم */
+(function(){
+  const first=new Date(Date.UTC(Y,M-1,1)).getUTCDay(), total=new Date(Y,M,0).getDate();
+  let h=''; for(let i=0;i<first;i++) h+='<div></div>';
+  for(let d=1;d<=total;d++){
+    h+= d===D ? `<div class="cal-day wedding-day"><span style="font-size:12px;line-height:1">👑</span>${d}<small>العرس</small></div>` : `<div class="cal-day">${d}</div>`;
+  }
+  document.getElementById('calendar-grid').innerHTML=h;
+})();
+
+try{ AOS.init({duration:900, once:true}); }catch(e){}
+document.body.style.overflow='hidden';
+
+/* نجوم */
+for(let i=0;i<30;i++){ const s=document.createElement('div'); s.className='star'; s.style.top=Math.random()*100+'vh'; s.style.right=Math.random()*100+'vw'; s.style.animationDelay=(Math.random()*2.5)+'s'; document.body.appendChild(s); }
+
+/* جزيئات ذهبية */
+const canvas=document.getElementById('particles-js'), ctx=canvas.getContext('2d');
+let W,H,parts=[], rid;
+function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(resize,200); }); resize();
+for(let i=0;i<30;i++) parts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+1,s:Math.random()*.7+.2,o:Math.random()});
+const goldRGB=getComputedStyle(document.documentElement).getPropertyValue('--gold-rgb').trim()||'245,214,123';
+(function anim(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of parts){
+    p.y-=p.s; if(p.y<0){p.y=H;p.x=Math.random()*W;}
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283);
+    ctx.fillStyle=`rgba(${goldRGB},${.25+p.o*.6})`; ctx.fill();
+  }
+  rid=requestAnimationFrame(anim);
+})();
+
+/* فتح البوابة */
+function openRoyalGate(){
+  const gate=document.getElementById('royal-gate');
+  gate.classList.add('opening');
+  setTimeout(()=>gate.classList.add('doors-open'),450);
+  document.body.style.overflow='auto';
+  const a=document.getElementById('bg-music');
+  a.play().then(()=>{ document.getElementById('music-toggle').innerHTML='<i class="fas fa-pause"></i>'; }).catch(()=>{});
+  const cs=getComputedStyle(document.documentElement);
+  const gold=[cs.getPropertyValue('--gold').trim(),cs.getPropertyValue('--gold-light').trim(),'#ffffff'];
+  setTimeout(()=>{ try{
+    confetti({particleCount:160,spread:110,origin:{y:.6},colors:gold});
+    setTimeout(()=>confetti({particleCount:100,angle:60,spread:80,origin:{x:0},colors:gold}),350);
+    setTimeout(()=>confetti({particleCount:100,angle:120,spread:80,origin:{x:1},colors:gold}),650);
+  }catch(e){} },700);
+  setTimeout(()=>{ gate.style.display='none'; try{AOS.refresh();}catch(e){} },2300);
+}
+function toggleMusic(){
+  const a=document.getElementById('bg-music'), b=document.getElementById('music-toggle');
+  if(a.paused){ a.play().catch(()=>{}); b.innerHTML='<i class="fas fa-pause"></i>'; } else { a.pause(); b.innerHTML='<i class="fas fa-music"></i>'; }
+}
+
+/* العد التنازلي */
+const target=new Date(CONFIG.dateISO).getTime();
+function tick(){
+  let diff=Math.max(0,target-Date.now());
+  document.getElementById('days').textContent=Math.floor(diff/86400000);
+  document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
+  document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
+  document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+}
+tick(); setInterval(tick,1000);
+
+/* RSVP */
+function submitForm(e){
+  e.preventDefault();
+  const attendSel=document.getElementById('guest-attend');
+  const declined=attendSel.selectedIndex===CONFIG.declineIndex;
+  let msg=`حضور فرح ${DATA.names}\nالاسم: ${document.getElementById('guest-name').value}\nالحضور: ${attendSel.value}`;
+  if(guest && guest.seats>0 && !declined){
+    msg+=`\nعدد الحضور: ${document.getElementById('guest-count').value} من ${guest.seats}`;
+  }
+  const note=document.getElementById('guest-msg').value.trim();
+  if(note) msg+=`\nرسالة: ${note}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank');
+  document.getElementById('thank-you-msg').classList.remove('hidden');
+  return false;
+}
+</script>
+</body>
+</html>
