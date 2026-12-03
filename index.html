@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="lock">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6EFE4">
+<title>دعوة زواج</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+<style>
+/* ================= THEME: الألوان من هنا ================= */
+:root{
+  --gold:#C6A15B; --gold-light:#E9D3A0; --gold-deep:#9A7432; --gold-rgb:198,161,91;
+  --rose:#E9B8BC; --rose-deep:#C9808A;
+  --sage:#8FA58A; --sage-deep:#5F7761;
+  --ink:#5A4A3E; --ink-soft:#8A7765;
+  --ivory:#FCFAF5; --paper:#F6EFE4; --bg:#EDE3D6;
+  --on-gold:#3A2500;
+  --gold-grad:linear-gradient(135deg,#A67C2E 0%,#E3C987 38%,#B58A38 62%,#8F6A27 100%);
+  --frame:none;
+  --u:calc(min(100vw - 20px,460px)/100);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{overflow-x:hidden;max-width:100%}
+html.lock,html.lock body{overflow:hidden}
+body{
+  margin:0;color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.7;
+  background:radial-gradient(circle at 15% 0%,#F8F0E5,transparent 55%),
+             radial-gradient(circle at 95% 100%,#F2DFDA,transparent 55%),var(--bg);
+}
+#page{width:100%;overflow-x:hidden;overflow-x:clip;padding-top:10px}
+
+/* ================= البطاقات (صفحات الإطار) ================= */
+.pgwrap{width:min(100% - 20px,460px);margin:0 auto 14px}
+.pg{
+  position:relative;width:100%;aspect-ratio:1438/2576;display:flex;
+  background-color:var(--ivory);background-image:var(--frame);
+  background-size:100% 100%;background-repeat:no-repeat;
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 14px 30px -14px rgba(120,90,50,.45),0 0 0 1px rgba(var(--gold-rgb),.25);
+}
+.pg::before{content:'';display:none;position:absolute;inset:3.5%;border:1px solid rgba(var(--gold-rgb),.7);
+  border-radius:10px;box-shadow:inset 0 0 0 4px var(--ivory),inset 0 0 0 5px rgba(var(--gold-rgb),.4)}
+.noimg .pg::before{display:block}
+.in{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:36% 13% 32%;position:relative;
+}
+
+/* ================= عناصر مشتركة ================= */
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.orn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2.5);margin:calc(var(--u)*2.5) 0;color:var(--gold)}
+.orn i{display:block;height:1px;width:calc(var(--u)*14);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.orn span{font-size:calc(var(--u)*2.8)}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.lbl{font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*3.4);letter-spacing:.18em;color:var(--ink-soft)}
+.ttl{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(var(--u)*9);line-height:1.5;margin:0}
+
+.btn-gold{
+  position:relative;overflow:hidden;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-family:'Tajawal',sans-serif;font-weight:800;color:var(--on-gold);background:var(--gold-grad);
+  border-radius:999px;padding:.8em 2em;font-size:calc(var(--u)*4);
+  box-shadow:0 10px 22px -10px rgba(154,116,50,.8),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .2s;
+}
+.btn-gold:active{transform:scale(.96)}
+.btn-gold::after,.glare::after{
+  content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);
+  transform:translateX(-200%) skewX(-20deg);animation:glare 4.5s ease-in-out infinite;
+}
+@keyframes glare{0%,55%{transform:translateX(-200%) skewX(-20deg)}100%{transform:translateX(500%) skewX(-20deg)}}
+
+/* ================= البوابة ================= */
+#royal-gate{position:fixed;inset:0;z-index:100;height:100vh;height:100dvh}
+.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#FBF7EF;
+  transition:transform 1.6s cubic-bezier(.75,0,.2,1);will-change:transform}
+.door-l{left:0}.door-r{right:0}
+.door::after{content:'';position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--gold),transparent)}
+.door-l::after{right:0}.door-r::after{left:0}
+.door-bg{position:absolute;top:0;bottom:0;width:100vw;background-image:var(--frame);background-size:cover;background-position:center;opacity:0;transition:opacity .7s}
+.door-l .door-bg{left:0}.door-r .door-bg{right:0}
+.imgok .door-bg{opacity:1}
+.doors-open .door-l{transform:translateX(-101%)}
+.doors-open .door-r{transform:translateX(101%)}
+.gate-center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12%;transition:opacity .7s,transform .9s}
+.opening .gate-center{opacity:0;transform:scale(1.12)}
+.seal-wrap{position:relative;width:140px;height:140px}
+.seal-wrap::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.5px solid var(--gold);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.seal{position:relative;overflow:hidden;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#F6E6B8,#D2AB5F 55%,#9A7432);
+  box-shadow:0 16px 32px -12px rgba(120,86,30,.7),inset 0 0 0 5px rgba(255,255,255,.28),inset 0 0 0 7px rgba(110,78,26,.35)}
+.seal b{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:31px;line-height:1.2;color:var(--on-gold);text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.gate-label{font-family:'Amiri',serif;font-size:21px;color:var(--gold-deep);margin-top:26px}
+.gate-center .btn-gold{font-size:18px;margin-top:6px}
+
+/* ================= الغلاف ================= */
+.cover-title{margin:0;position:relative}
+.cover-title span{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(var(--u)*17);line-height:1.45;padding-bottom:.05em}
+.chev{margin-top:calc(var(--u)*9);color:var(--gold);font-size:calc(var(--u)*5);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(9px);opacity:1}}
+
+/* ================= الدعوة ================= */
+.bism{font-family:'Amiri',serif;font-size:calc(var(--u)*5.2);color:var(--gold-deep);margin:0}
+.verse{font-family:'Amiri',serif;font-size:calc(var(--u)*4.6);color:var(--sage-deep);margin:0;line-height:1.9}
+.intro{font-family:'Amiri',serif;font-size:calc(var(--u)*4.6);color:var(--ink-soft);margin:calc(var(--u)*1) 0 0}
+.host{font-family:'Reem Kufi',sans-serif;font-weight:600;font-size:calc(var(--u)*5.6);line-height:1.5;color:#6B4A1E;margin:calc(var(--u)*1) 0}
+.inv-text{font-family:'Amiri',serif;font-size:calc(var(--u)*4.4);color:var(--ink);margin:0}
+.groom-row{display:flex;align-items:center;gap:calc(var(--u)*3);width:100%;justify-content:center}
+.groom-row .gl{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.groom-row .gl:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.groom{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(var(--u)*14);line-height:1.5;padding-bottom:.05em}
+.guest-label{font-family:'Amiri',serif;font-size:calc(var(--u)*4.6);color:var(--ink)}
+.guest-plate{position:relative;overflow:hidden;margin-top:calc(var(--u)*1.5);padding:.35em 1.2em;border:1px solid var(--gold);border-radius:14px;background:rgba(255,255,255,.6);
+  box-shadow:inset 0 0 0 4px rgba(255,253,248,.95),inset 0 0 0 5px rgba(var(--gold-rgb),.55)}
+.guest-name{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(var(--u)*7.4);line-height:1.6;display:block}
+.seats-note{font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*3.3);color:var(--ink-soft);margin-top:calc(var(--u)*1.5)}
+
+/* ================= التقويم ================= */
+.cal{width:100%;margin-top:calc(var(--u)*3);padding:calc(var(--u)*3) calc(var(--u)*2.5);border:1px solid rgba(var(--gold-rgb),.5);border-radius:18px;background:rgba(255,255,255,.6);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),inset 0 0 0 4px rgba(var(--gold-rgb),.25)}
+.cal-head{font-family:'Amiri',serif;font-weight:700;font-size:calc(var(--u)*5.4);color:var(--gold-deep);margin-bottom:calc(var(--u)*1.5)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:calc(var(--u)*.8)}
+.cal-grid .w{font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*2.9);color:var(--ink-soft);padding-bottom:calc(var(--u)*1)}
+.cal-grid .d{height:calc(var(--u)*7);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:calc(var(--u)*4.2);color:var(--ink)}
+.cal-grid .d.on{position:relative;color:#fff;background:var(--gold-grad);border-radius:50%;width:calc(var(--u)*7);margin:0 auto;box-shadow:0 4px 10px -3px rgba(154,116,50,.7)}
+.cal-grid .d.on::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--gold);animation:ring 2.2s ease-out infinite}
+.cal-day{font-family:'Amiri',serif;font-weight:700;font-size:calc(var(--u)*5);color:var(--ink);margin-top:calc(var(--u)*3)}
+.cal-sub{font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*3.5);color:var(--ink-soft)}
+
+/* ================= العد التنازلي ================= */
+.cd{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*3);width:100%;margin-top:calc(var(--u)*4)}
+.cd-box{padding:calc(var(--u)*2.5) 0;border:1px solid rgba(var(--gold-rgb),.5);border-radius:18px;background:rgba(255,255,255,.6);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),inset 0 0 0 4px rgba(var(--gold-rgb),.25)}
+.cd-box b{display:block;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:calc(var(--u)*12);line-height:1.1;font-variant-numeric:tabular-nums}
+.cd-box span{font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*3.6);color:var(--ink-soft)}
+.cd-done{font-family:'Aref Ruqaa',serif;font-size:calc(var(--u)*8);margin-top:calc(var(--u)*4)}
+
+/* ================= الخط الزمني (من الكود المرسل) ================= */
+.tl-box{position:relative;width:100%;padding:calc(var(--u)*2) 0;margin-top:calc(var(--u)*4);user-select:none;-webkit-user-select:none}
+.tl-track{position:absolute;left:50%;width:1px;transform:translateX(-50%);background:rgba(var(--gold-rgb),.4);z-index:0}
+.tl-ind{position:absolute;left:50%;top:0;width:24px;height:24px;border-radius:50%;background:var(--ivory);border:2.5px solid var(--gold);
+  box-shadow:0 0 14px 4px rgba(var(--gold-rgb),.45),0 3px 8px rgba(90,80,70,.15);
+  will-change:transform;transform:translate3d(-50%,0,0);pointer-events:none;z-index:30}
+.tl-ind::after{content:'';position:absolute;inset:-5px;border-radius:50%;background:rgba(var(--gold-rgb),.2);animation:indPulse 2.4s infinite ease-in-out}
+@keyframes indPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.35);opacity:.1}}
+.tl-list{position:relative;z-index:10;display:flex;flex-direction:column;gap:calc(var(--u)*7)}
+.tl-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*3)}
+.tl-time{text-align:left;font-family:'Reem Kufi',sans-serif;font-weight:600;font-size:calc(var(--u)*3.3);color:var(--gold-deep);line-height:1.5}
+.tl-dotw{display:flex;justify-content:center;align-items:center}
+.static-dot{display:block;width:13px;height:13px;border-radius:50%;background:var(--ivory);border:2px solid var(--gold);
+  box-shadow:0 0 8px rgba(var(--gold-rgb),.25);transition:all .3s cubic-bezier(.4,0,.2,1)}
+.static-dot.passed{background:var(--gold);box-shadow:0 0 12px rgba(var(--gold-rgb),.6);transform:scale(1.15)}
+.tl-name{text-align:right;font-family:'Amiri',serif;font-weight:700;font-size:calc(var(--u)*4.6);line-height:1.4;color:var(--ink)}
+.tl-name i{display:block;font-size:calc(var(--u)*3.4);color:var(--rose-deep);margin-bottom:2px}
+.tl-name small{display:block;font-family:'Tajawal',sans-serif;font-weight:400;font-size:calc(var(--u)*3);color:var(--ink-soft)}
+
+/* ================= الموقع ================= */
+.loc-ico{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;display:grid;place-items:center;margin:calc(var(--u)*3) 0;
+  font-size:calc(var(--u)*7);color:var(--gold-deep);border:1px solid var(--gold);background:rgba(255,255,255,.65);
+  box-shadow:inset 0 0 0 4px rgba(255,253,248,.95),inset 0 0 0 5px rgba(var(--gold-rgb),.5)}
+.venue{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(var(--u)*9);line-height:1.5}
+.city{font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*4.2);color:var(--sage-deep);margin-top:calc(var(--u)*1)}
+.loc-note{font-family:'Amiri',serif;font-size:calc(var(--u)*4.2);color:var(--ink);margin:calc(var(--u)*3) 0 calc(var(--u)*1.5)}
+.chip-time{display:inline-flex;align-items:center;gap:.5em;font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*3.8);color:var(--gold-deep);
+  padding:.25em 1em;border:1px solid rgba(var(--gold-rgb),.6);border-radius:999px;background:rgba(255,255,255,.6);margin-bottom:calc(var(--u)*4)}
+
+/* ================= RSVP ================= */
+.form{width:100%;margin-top:calc(var(--u)*3);text-align:right}
+.fl{display:block;font-family:'Reem Kufi',sans-serif;font-size:calc(var(--u)*3.5);color:var(--gold-deep);margin:calc(var(--u)*2.5) 0 calc(var(--u)*1)}
+.inp{width:100%;font-family:'Tajawal',sans-serif;font-size:calc(var(--u)*4);color:var(--ink);padding:.65em .9em;border-radius:14px;
+  border:1px solid rgba(var(--gold-rgb),.55);background:rgba(255,255,255,.75);outline:none}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.2)}
+.inp[readonly]{background:rgba(var(--gold-rgb),.1);font-weight:700}
+.chips{display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.chip{display:block;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:block;text-align:center;font-family:'Tajawal',sans-serif;font-weight:700;font-size:calc(var(--u)*3.9);padding:.55em .8em;border-radius:999px;
+  border:1px solid rgba(var(--gold-rgb),.6);background:rgba(255,255,255,.7);color:var(--ink);transition:background .2s,color .2s,transform .2s}
+.chip input:checked+span{background:var(--gold-grad);color:var(--on-gold);border-color:var(--gold-deep);transform:scale(1.02)}
+.err{color:#B5495B;font-size:calc(var(--u)*3.4);margin-top:calc(var(--u)*2);text-align:center}
+.send{width:100%;margin-top:calc(var(--u)*4)}
+.thanks{font-family:'Amiri',serif;font-size:calc(var(--u)*4.6);color:var(--sage-deep);margin-top:calc(var(--u)*3);text-align:center}
+
+.foot{text-align:center;padding:10px 0 80px;font-family:'Amiri',serif;font-size:18px;color:var(--gold-deep)}
+.foot i{color:var(--rose-deep);animation:tw 2s infinite}
+
+/* ================= الموسيقى + الجسيمات ================= */
+#music{position:fixed;top:12px;left:12px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);cursor:pointer;
+  background:rgba(255,253,248,.95);color:var(--gold-deep);font-size:16px;display:none;place-items:center;box-shadow:0 6px 14px -6px rgba(90,60,20,.5)}
+#music.show{display:grid}
+#music.on::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold);animation:ring 2s ease-out infinite}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= البوابة ================= -->
+<div id="royal-gate">
+  <div class="door door-l"><div class="door-bg"></div></div>
+  <div class="door door-r"><div class="door-bg"></div></div>
+  <div class="gate-center">
+    <div class="seal-wrap"><div class="seal glare"><div id="sealText"></div></div></div>
+    <div class="gate-label" id="gateLabel"></div>
+    <div class="orn" style="margin:14px 0 16px"><i></i><span class="fa-solid fa-star tw"></span><i></i></div>
+    <button class="btn-gold" id="openBtn" type="button"><i class="fa-solid fa-envelope-open-text"></i><span id="openBtnT"></span></button>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<button id="music" type="button" aria-label="الموسيقى"><i class="fa-solid fa-music"></i></button>
+<audio id="bgm" loop preload="none"></audio>
+
+<div id="page">
+
+  <!-- 1) الغلاف -->
+  <section class="pgwrap"><div class="pg"><div class="in">
+    <div class="orn"><i></i><span class="fa-solid fa-star tw"></span><i></i></div>
+    <h1 class="cover-title gold-text" id="coverTitle" data-aos="zoom-in" data-aos-delay="150"></h1>
+    <div class="orn"><i></i><span class="fa-solid fa-star tw" style="animation-delay:1s"></span><i></i></div>
+    <div class="chev"><i class="fa-solid fa-chevron-down"></i></div>
+  </div></div></section>
+
+  <!-- 2) الدعوة -->
+  <section class="pgwrap"><div class="pg"><div class="in">
+    <p class="bism" data-t="bismillah" data-aos="fade-up"></p>
+    <div class="orn" style="margin:calc(var(--u)*1.5) 0"><i></i><span class="fa-solid fa-star tw"></span><i></i></div>
+    <p class="verse" data-t="verse" data-aos="fade-up" data-aos-delay="80"></p>
+    <p class="intro" data-t="invIntro" data-aos="fade-up" data-aos-delay="120"></p>
+    <div class="host" id="host" data-aos="fade-up" data-aos-delay="160"></div>
+    <p class="inv-text" data-t="invText" data-aos="fade-up" data-aos-delay="200"></p>
+    <div class="groom-row" data-aos="zoom-in" data-aos-delay="240">
+      <span class="gl"></span><span class="groom gold-text" id="groom"></span><span class="gl"></span>
+    </div>
+    <div id="guestBlock" hidden data-aos="fade-up" data-aos-delay="280">
+      <div class="orn" style="margin:calc(var(--u)*2) 0 calc(var(--u)*1)"><i></i><span class="fa-solid fa-star tw"></span><i></i></div>
+      <div class="guest-label" data-t="guestLabel"></div>
+      <div class="guest-plate glare"><span class="guest-name gold-text" id="guestName"></span></div>
+      <div class="seats-note" id="seatsNote" hidden></div>
+    </div>
+  </div></div></section>
+
+  <!-- 3) التقويم -->
+  <section class="pgwrap"><div class="pg"><div class="in">
+    <div class="lbl" data-t="calLabel" data-aos="fade-up"></div>
+    <h2 class="ttl gold-text" data-t="calTitle" data-aos="fade-up" data-aos-delay="80"></h2>
+    <div class="cal" data-aos="fade-up" data-aos-delay="140">
+      <div class="cal-head" id="calHead"></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="cal-day" id="calDay" data-aos="fade-up"></div>
+    <div class="cal-sub" id="calSub" data-aos="fade-up"></div>
+  </div></div></section>
+
+  <!-- 4) العد التنازلي -->
+  <section class="pgwrap"><div class="pg"><div class="in">
+    <div class="orn" style="margin-top:0"><i></i><span class="fa-solid fa-heart tw" style="color:var(--rose-deep)"></span><i></i></div>
+    <h2 class="ttl gold-text" data-t="cdTitle" data-aos="fade-up"></h2>
+    <div class="cd" id="cd" data-aos="fade-up" data-aos-delay="120">
+      <div class="cd-box"><b id="cdD">0</b><span>يوم</span></div>
+      <div class="cd-box"><b id="cdH">0</b><span>ساعة</span></div>
+      <div class="cd-box"><b id="cdM">0</b><span>دقيقة</span></div>
+      <div class="cd-box"><b id="cdS">0</b><span>ثانية</span></div>
+    </div>
+    <div class="cd-done gold-text" id="cdDone" hidden></div>
+  </div></div></section>
+
+  <!-- 5) البرنامج (الخط الزمني) -->
+  <section class="pgwrap"><div class="pg"><div class="in">
+    <div class="lbl" data-t="progLabel" data-aos="fade-up"></div>
+    <h2 class="ttl gold-text" data-t="progTitle" data-aos="fade-up" data-aos-delay="80"></h2>
+    <div class="orn" style="margin:calc(var(--u)*1.5) 0 0"><i></i><span class="fa-solid fa-star tw"></span><i></i></div>
+    <div class="tl-box" id="tlBox">
+      <div class="tl-track" id="tlTrack"></div>
+      <div class="tl-ind" id="tlInd"></div>
+      <div class="tl-list" id="tlList"></div>
+    </div>
+  </div></div></section>
+
+  <!-- 6) الموقع -->
+  <section class="pgwrap"><div class="pg"><div class="in">
+    <div class="lbl" data-t="locTitle" data-aos="fade-up"></div>
+    <div class="loc-ico" data-aos="zoom-in" data-aos-delay="80"><i class="fa-solid fa-location-dot"></i></div>
+    <div class="venue gold-text" id="venue" data-aos="fade-up" data-aos-delay="120"></div>
+    <div class="city" id="city" data-aos="fade-up"></div>
+    <div class="loc-note" id="locNote" data-aos="fade-up"></div>
+    <div class="chip-time" id="locTime" data-aos="fade-up"><i class="fa-regular fa-clock"></i><span></span></div>
+    <a class="btn-gold" id="mapBtn" target="_blank" rel="noopener" data-aos="fade-up"><i class="fa-solid fa-map-location-dot"></i><span data-t="mapBtn"></span></a>
+  </div></div></section>
+
+  <!-- 7) تأكيد الحضور -->
+  <section class="pgwrap"><div class="pg"><div class="in">
+    <div class="orn" style="margin-top:0"><i></i><span class="fa-solid fa-heart tw" style="color:var(--rose-deep)"></span><i></i></div>
+    <h2 class="ttl gold-text" data-t="rsvpTitle" data-aos="fade-up"></h2>
+    <form class="form" id="rsvpForm" autocomplete="off" novalidate>
+      <label class="fl" for="rName" data-t="nameLabel"></label>
+      <input class="inp" id="rName" type="text" maxlength="80">
+      <label class="fl" data-t="attendLabel"></label>
+      <div class="chips" id="chips"></div>
+      <div id="seatsBox" hidden>
+        <label class="fl" for="seatSel" id="seatLbl"></label>
+        <select class="inp" id="seatSel"></select>
+      </div>
+      <div class="err" id="err" hidden></div>
+      <button class="btn-gold send" type="submit"><i class="fa-brands fa-whatsapp"></i><span data-t="sendBtn"></span></button>
+      <div class="thanks" id="thanks" hidden></div>
+    </form>
+  </div></div></section>
+
+  <footer class="foot"><span data-t="footerText"></span> <span id="footTitle"></span> <i class="fa-solid fa-heart"></i></footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+/* =====================================================================
+   CONFIG: نقطة التعديل الوحيدة للنصوص والبيانات
+   ===================================================================== */
+const CONFIG = {
+  frameImage: 'frame.jpg',                 // الصورة بجانب index.html
+  title: 'أفراح الجعيدي',
+  host: 'الشيخ/محمد سالم أحمد الجعيدي',
+  groom: 'سالم',
+  dateISO: '2026-12-20T19:00:00+03:00',    // ضعوا موعد الزواج الحقيقي
+  timeText: '7 مساءً',
+  hijri: '',                               // فارغ = يحسب تلقائياً
+  venue: 'قاعة ألف ليلة الكبرى',
+  city: 'جدة',
+  mapUrl: 'https://maps.google.com/?q=Jeddah',
+  whatsapp: '967771234567',                // رقم استقبال الردود بالصيغة الدولية
+  musicUrl: 'https://cdn.pixabay.com/audio/2022/10/25/audio_d0a13f69d9.mp3',
+  rsvpOptions: ['سأحضر بإذن الله 🤍','أعتذر عن الحضور','سأحضر مع العائلة'],
+  declineIndex: 1,
+  guests: {
+    ahmed: { name: 'الأستاذ أحمد العتيبي وعائلته', seats: 5 },
+    sara:  { name: 'الأخت سارة المطيري',          seats: 2 }
+  },
+  program: [
+    { time:'الساعة الرابعة عصراً', title:'عقد القران',   icon:'fa-ring',           desc:'' },
+    { time:'الساعة السابعة مساءً', title:'الاستقبال',    icon:'fa-bell-concierge', desc:'' },
+    { time:'الساعة العاشرة مساءً', title:'وجبة العشاء',  icon:'fa-utensils',       desc:'' },
+    { time:'الساعة 11 مساءً',      title:'سهرة طرب',     icon:'fa-music',          desc:'' },
+    { time:'الساعة 1 صباحاً',      title:'الزفة',        icon:'fa-crown',          desc:'' }
+  ],
+  texts: {
+    sealText:'دعوة زواج', gateLabel:'دعوة خاصة لكم', openBtn:'افتح الدعوة',
+    bismillah:'بسم الله الرحمن الرحيم',
+    verse:'﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾',
+    invIntro:'يتشرف',
+    invText:'بدعوتكم لحضور مراسيم زواج ابنه الشاب',
+    guestLabel:'دعوة خاصة لـ',
+    seatsLabel:'عدد المقاعد المخصصة لكم',
+    calLabel:'موعدنا المنتظر', calTitle:'تقويم ليلة العمر',
+    cdTitle:'العد التنازلي للفرحة', cdDone:'حان موعد الفرحة 🤍',
+    progLabel:'سيكون كالتالي', progTitle:'مخطط حفل الزواج',
+    locTitle:'موقع الحفل',
+    locNote:'الدعوة عامة والدخول من البوابة الرئيسية',
+    mapBtn:'افتح الموقع في الخريطة',
+    rsvpTitle:'تأكيد الحضور',
+    nameLabel:'الاسم', attendLabel:'هل ستتشرفون بالحضور؟', attendCount:'عدد الحضور',
+    sendBtn:'إرسال التأكيد عبر واتساب',
+    thanks:'شكراً لكم، تم تجهيز رسالتكم 🤍',
+    errName:'فضلاً اكتبوا الاسم', errAttend:'فضلاً اختاروا الحضور أو الاعتذار',
+    footerText:'صُنعت بحب لـ'
+  }
+};
+
+/* =====================================================================
+   الكود: لا حاجة لتعديله
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const T = CONFIG.texts;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* --- الصورة --- */
+root.style.setProperty('--frame', 'url("' + CONFIG.frameImage + '")');
+const fi = new Image();
+fi.onload  = () => root.classList.add('imgok');
+fi.onerror = () => root.classList.add('noimg');
+fi.src = CONFIG.frameImage;
+
+/* --- النصوص --- */
+document.title = CONFIG.title + ' | دعوة زواج';
+document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t] ?? ''; });
+$('openBtnT').textContent = T.openBtn;
+$('gateLabel').textContent = T.gateLabel || '';
+if(!T.gateLabel) $('gateLabel').style.display = 'none';
+$('sealText').innerHTML = esc(T.sealText).split(' ').map(w=>'<b>'+w+'</b>').join('');
+$('coverTitle').innerHTML = esc(CONFIG.title).split(' ').map(w=>'<span>'+w+'</span>').join('');
+$('host').textContent = CONFIG.host;
+$('groom').textContent = CONFIG.groom;
+$('venue').textContent = CONFIG.venue;
+$('city').innerHTML = '<i class="fa-solid fa-location-dot" style="font-size:.8em"></i> ' + esc(CONFIG.city);
+$('locNote').textContent = T.locNote;
+$('locTime').querySelector('span').textContent = CONFIG.timeText;
+$('mapBtn').href = CONFIG.mapUrl;
+$('footTitle').textContent = CONFIG.title;
+
+/* --- الضيف --- */
+const qs = new URLSearchParams(location.search);
+let guest = null;
+const gcode = (qs.get('g') || '').toLowerCase();
+if(gcode && CONFIG.guests[gcode]) guest = { ...CONFIG.guests[gcode] };
+else if(qs.get('n')) guest = { name: qs.get('n').trim().slice(0,80), seats: parseInt(qs.get('s'),10) || 0 };
+let seats = guest ? Math.min(Math.max(parseInt(guest.seats,10)||0,0),50) : 0;
+if(guest && guest.name){
+  $('guestBlock').hidden = false;
+  $('guestName').textContent = guest.name;
+  if(seats){ $('seatsNote').hidden = false; $('seatsNote').textContent = T.seatsLabel + ': ' + seats; }
+}
+
+/* --- التقويم --- */
+const target = new Date(CONFIG.dateISO);
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const WK = ['سبت','أحد','اثن','ثلا','أرب','خمي','جمع'];
+function partsIn(d){
+  const o = {};
+  new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',year:'numeric',month:'numeric',day:'numeric'})
+    .formatToParts(d).forEach(p => { if(p.type!=='literal') o[p.type] = +p.value; });
+  return o;
+}
+(function buildCalendar(){
+  if(isNaN(target)) return;
+  const {year:Y, month:M, day:D} = partsIn(target);
+  $('calHead').textContent = MONTHS[M-1] + ' ' + Y;
+  const grid = $('calGrid');
+  let h = WK.map(w => '<div class="w">'+w+'</div>').join('');
+  const offset = (new Date(Date.UTC(Y,M-1,1)).getUTCDay() + 1) % 7;   // الأسبوع يبدأ بالسبت
+  const dim = new Date(Date.UTC(Y,M,0)).getUTCDate();
+  for(let i=0;i<offset;i++) h += '<div></div>';
+  for(let d=1; d<=dim; d++) h += '<div class="d'+(d===D?' on':'')+'">'+d+'</div>';
+  grid.innerHTML = h;
+  const dow = new Date(Date.UTC(Y,M-1,D)).getUTCDay();
+  $('calDay').textContent = DAYS[dow] + '، ' + D + ' ' + MONTHS[M-1] + ' ' + Y + 'م';
+  let hj = CONFIG.hijri;
+  if(!hj){
+    try{ hj = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{timeZone:'Asia/Riyadh',day:'numeric',month:'long',year:'numeric'}).format(target); }catch(e){ hj=''; }
+  }
+  $('calSub').textContent = (hj ? 'الموافق ' + hj + ' • ' : '') + 'الساعة ' + CONFIG.timeText;
+})();
+
+/* --- العد التنازلي --- */
+(function countdown(){
+  if(isNaN(target)) return;
+  const done = $('cdDone');
+  function tick(){
+    let diff = target - Date.now();
+    if(diff <= 0){ $('cd').hidden = true; done.hidden = false; done.textContent = T.cdDone; return false; }
+    const s = Math.floor(diff/1000);
+    $('cdD').textContent = Math.floor(s/86400);
+    $('cdH').textContent = Math.floor(s%86400/3600);
+    $('cdM').textContent = Math.floor(s%3600/60);
+    $('cdS').textContent = s%60;
+    return true;
+  }
+  if(tick()){ const id = setInterval(()=>{ if(!tick()) clearInterval(id); },1000); }
+})();
+
+/* --- الخط الزمني: البناء --- */
+$('tlList').innerHTML = CONFIG.program.map(p =>
+  '<div class="tl-row">' +
+    '<div class="tl-time">'+esc(p.time)+'</div>' +
+    '<div class="tl-dotw"><span class="static-dot"></span></div>' +
+    '<div class="tl-name">'+(p.icon?'<i class="fa-solid '+esc(p.icon)+'"></i>':'')+esc(p.title)+(p.desc?'<small>'+esc(p.desc)+'</small>':'')+'</div>' +
+  '</div>'
+).join('');
+
+/* --- الخط الزمني: الحركة المتزامنة مع التمرير --- */
+const Timeline = (function(){
+  const box = $('tlBox'), track = $('tlTrack'), ind = $('tlInd');
+  const dots = [...box.querySelectorAll('.static-dot')];
+  if(dots.length < 2){
+    track.style.display = 'none'; ind.style.display = 'none';
+    dots.forEach(d => d.classList.add('passed'));
+    return { measure(){} };
+  }
+  let centers = [], startY = 0, total = 0, cur = 0, half = 12, ticking = false, ready = false;
+
+  function measure(){
+    const br = box.getBoundingClientRect();
+    centers = dots.map(d => { const r = d.getBoundingClientRect(); return r.top + r.height/2 - br.top; });
+    startY = centers[0];
+    total = centers[centers.length-1] - startY;
+    track.style.top = startY + 'px';
+    track.style.height = total + 'px';
+    half = ind.offsetHeight / 2;
+    if(!ready){ cur = startY; ready = true; }
+    update();
+  }
+  function update(){
+    const br = box.getBoundingClientRect();
+    const trigger = window.innerHeight * 0.52;
+    let p = (trigger - (br.top + startY)) / total;
+    p = Math.max(0, Math.min(1, p));
+    const targetY = startY + p * total;
+    cur += (targetY - cur) * 0.22;
+    ind.style.transform = 'translate3d(-50%,' + (cur - half) + 'px,0)';
+    for(let i=0;i<dots.length;i++){
+      dots[i].classList.toggle('passed', cur >= centers[i] - 4);
+    }
+    if(Math.abs(targetY - cur) > 0.1) requestAnimationFrame(update);
+    else ticking = false;
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
+  window.addEventListener('load', () => setTimeout(measure, 100));
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(measure,50));
+  setTimeout(measure, 120);
+  return { measure };
+})();
+
+/* --- RSVP --- */
+function waNumber(n){
+  let d = String(n||'').replace(/\D/g,'');
+  if(d.startsWith('00')) d = d.slice(2);
+  if(/^0?7[01378]\d{7}$/.test(d)) d = '967' + d.replace(/^0/,'');
+  return d;
+}
+(function rsvp(){
+  const chips = $('chips'), sel = $('seatSel'), nameIn = $('rName');
+  chips.innerHTML = CONFIG.rsvpOptions.map((o,i) =>
+    '<label class="chip"><input type="radio" name="att" value="'+i+'"><span>'+esc(o)+'</span></label>').join('');
+  if(guest && guest.name){ nameIn.value = guest.name; nameIn.readOnly = true; }
+  else nameIn.placeholder = 'اكتبوا اسمكم';
+  if(seats){
+    $('seatLbl').textContent = T.attendCount + ' (حتى ' + seats + ')';
+    for(let i=1;i<=seats;i++) sel.add(new Option(i,i));
+    sel.value = seats;
+  }
+  const err = $('err');
+  function chosen(){ const c = chips.querySelector('input:checked'); return c ? +c.value : -1; }
+  function syncSeats(){ $('seatsBox').hidden = !(seats && chosen() !== -1 && chosen() !== CONFIG.declineIndex); }
+  chips.addEventListener('change', () => { err.hidden = true; syncSeats(); });
+
+  $('rsvpForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = nameIn.value.trim(), c = chosen();
+    if(!name){ err.textContent = T.errName; err.hidden = false; return; }
+    if(c === -1){ err.textContent = T.errAttend; err.hidden = false; return; }
+    err.hidden = true;
+    let msg = 'السلام عليكم ورحمة الله وبركاته\nبخصوص حضور مراسيم زواج ' + CONFIG.groom +
+              '\nالاسم: ' + name + '\nالحضور: ' + CONFIG.rsvpOptions[c];
+    if(seats && c !== CONFIG.declineIndex) msg += '\nعدد الحضور: ' + sel.value;
+    const url = 'https://wa.me/' + waNumber(CONFIG.whatsapp) + '?text=' + encodeURIComponent(msg);
+    const w = window.open(url,'_blank','noopener');
+    if(!w) location.href = url;
+    $('thanks').hidden = false; $('thanks').textContent = T.thanks;
+    if(window.confetti && c !== CONFIG.declineIndex)
+      confetti({particleCount:80,spread:70,origin:{y:.8},colors:['#C6A15B','#E9D3A0','#E9B8BC','#FCFAF5']});
+  });
+})();
+
+/* --- الجسيمات: ذهب وبتلات (خفيفة، بدون shadowBlur) --- */
+let fxStarted = false;
+function startFX(){
+  if(fxStarted || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  fxStarted = true;
+  const cv = $('fx'), ctx = cv.getContext('2d');
+  let W, H, dpr, items = [], raf = 0;
+  function size(){
+    dpr = Math.min(window.devicePixelRatio||1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function mk(petal, top){
+    return { petal, x:Math.random()*W, y: top ? -20 : Math.random()*H,
+      r: petal ? 4+Math.random()*4 : .8+Math.random()*1.8,
+      vy: petal ? .35+Math.random()*.45 : .12+Math.random()*.25,
+      sw: Math.random()*6.28, sws: .008+Math.random()*.012,
+      rot: Math.random()*6.28, rs:(Math.random()-.5)*.03, tw: Math.random()*6.28,
+      tone: Math.random()<.5 };
+  }
+  size();
+  for(let i=0;i<10;i++) items.push(mk(true));
+  for(let i=0;i<24;i++) items.push(mk(false));
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of items){
+      p.y += p.vy; p.sw += p.sws; p.x += Math.sin(p.sw)*(p.petal?.6:.2);
+      if(p.y > H+20){ Object.assign(p, mk(p.petal,true)); }
+      if(p.petal){
+        p.rot += p.rs;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.tone ? 'rgba(233,170,180,.6)' : 'rgba(246,205,210,.65)';
+        ctx.beginPath(); ctx.ellipse(0,0,p.r*1.5,p.r*.8,0,0,6.283); ctx.fill();
+        ctx.restore();
+      }else{
+        p.tw += .05;
+        ctx.fillStyle = 'rgba(214,175,90,' + (.3 + .6*Math.abs(Math.sin(p.tw))).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  frame();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size,200); });
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden) cancelAnimationFrame(raf); else frame();
+  });
+}
+
+/* --- الموسيقى --- */
+const bgm = $('bgm'), mbtn = $('music');
+bgm.src = CONFIG.musicUrl;
+function setMusicUI(on){
+  mbtn.classList.toggle('on', on);
+  mbtn.innerHTML = '<i class="fa-solid ' + (on ? 'fa-music' : 'fa-volume-xmark') + '"></i>';
+}
+mbtn.addEventListener('click', () => {
+  if(bgm.paused) bgm.play().then(()=>setMusicUI(true)).catch(()=>{}); else { bgm.pause(); setMusicUI(false); }
+});
+
+/* --- فتح البوابة --- */
+let opened = false;
+function openRoyalGate(){
+  if(opened) return; opened = true;
+  const gate = $('royal-gate');
+  gate.classList.add('opening');
+  setTimeout(() => gate.classList.add('doors-open'), 450);
+  bgm.play().then(()=>setMusicUI(true)).catch(()=>setMusicUI(false));
+  mbtn.classList.add('show');
+  setTimeout(() => {
+    if(window.confetti) confetti({particleCount:110,spread:90,origin:{y:.6},scalar:.9,
+      colors:['#C6A15B','#E9D3A0','#E9B8BC','#FCFAF5','#8FA58A']});
+  }, 800);
+  setTimeout(startFX, 1200);
+  setTimeout(() => {
+    gate.style.display = 'none';
+    root.classList.remove('lock');
+    if(window.AOS) AOS.refreshHard();
+    Timeline.measure();
+  }, 2300);
+}
+$('openBtn').addEventListener('click', openRoyalGate);
+
+if(window.AOS) AOS.init({duration:900, once:true, offset:60, easing:'ease-out-cubic'});
+</script>
+</body>
+</html>
